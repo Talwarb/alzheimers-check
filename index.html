@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alzheimer Self-Check</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .question {
+      background: #fff;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      background: #fff;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Alzheimer Self-Check</h1>
+  <form id="alzForm">
+    <div class="question">
+      1. Do you often forget recent events or conversations?  
+      <br><input type="radio" name="q1" value="1"> Yes  
+      <input type="radio" name="q1" value="0"> No
+    </div>
+
+    <div class="question">
+      2. Do you find it hard to plan or solve simple problems?  
+      <br><input type="radio" name="q2" value="1"> Yes  
+      <input type="radio" name="q2" value="0"> No
+    </div>
+
+    <div class="question">
+      3. Do you lose track of dates, seasons, or places?  
+      <br><input type="radio" name="q3" value="1"> Yes  
+      <input type="radio" name="q3" value="0"> No
+    </div>
+
+    <div class="question">
+      4. Do you struggle to follow conversations or find the right words?  
+      <br><input type="radio" name="q4" value="1"> Yes  
+      <input type="radio" name="q4" value="0"> No
+    </div>
+
+    <div class="question">
+      5. Do you misplace items and can’t retrace your steps?  
+      <br><input type="radio" name="q5" value="1"> Yes  
+      <input type="radio" name="q5" value="0"> No
+    </div>
+
+    <div style="text-align:center;">
+      <button type="button" onclick="checkResult()">Check Result</button>
+    </div>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    function checkResult() {
+      let score = 0;
+      const form = document.forms['alzForm'];
+      for (let i = 1; i <= 5; i++) {
+        const answer = form['q' + i].value;
+        if (answer) score += parseInt(answer);
+      }
+
+      const resultDiv = document.getElementById('result');
+      if (score >= 3) {
+        resultDiv.innerHTML = "⚠️ You may have symptoms that require medical evaluation. Please consult a healthcare professional.";
+        resultDiv.style.color = "red";
+      } else {
+        resultDiv.innerHTML = "✅ Your answers do not suggest strong signs of Alzheimer’s, but stay alert to any changes.";
+        resultDiv.style.color = "green";
+      }
+    }
+  </script>
+</body>
+</html>
